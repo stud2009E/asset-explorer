@@ -1,6 +1,7 @@
 package ta.signal.base.provider;
 
 import ta.signal.base.asset.AssetInfo;
+import ta.signal.base.asset.AssetType;
 
 import java.util.List;
 
@@ -9,6 +10,5 @@ import java.util.List;
  */
 public interface AssetInfoProvider {
 
-    List<AssetInfo> getInfo();
-
+    List<AssetInfo> info(AssetType type);
 }

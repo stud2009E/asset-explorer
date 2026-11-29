@@ -11,7 +11,7 @@ import java.time.ZonedDateTime;
 @EqualsAndHashCode
 public class TimeFrame {
 
-    private final CandleInterval interval;
+    private final CandleDuration interval;
 
     private final ZonedDateTime from;
 
