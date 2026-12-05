@@ -1,0 +1,22 @@
+server:
+  port: ${app.server.port:8080}
+  servlet:
+    path: ${app.servlet.path:/explorer}
+
+spring:
+  application:
+    name: asset-explorer
+
+  datasource:
+    url: ${app.datasource.url}
+    username: ${app.datasource.username}
+    password: ${app.datasource.password}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        schema: ${app.datasource.schema}
