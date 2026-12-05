@@ -1,4 +1,4 @@
-package ta.signal.tbank;
+package asset.data.tbank;
 
 import com.google.protobuf.Timestamp;
 import ru.tinkoff.piapi.contract.v1.*;

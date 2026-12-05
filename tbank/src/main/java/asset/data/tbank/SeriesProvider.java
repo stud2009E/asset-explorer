@@ -1,4 +1,4 @@
-package ta.signal.tbank;
+package asset.data.tbank;
 
 import lombok.extern.slf4j.Slf4j;
 import org.ta4j.core.BarSeries;

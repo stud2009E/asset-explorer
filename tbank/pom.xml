@@ -2,8 +2,8 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>ta.signal</groupId>
-        <artifactId>root</artifactId>
+        <groupId>asset.data</groupId>
+        <artifactId>explorer</artifactId>
         <version>${revision}</version>
     </parent>
 
