@@ -8,26 +8,21 @@
     <packaging>pom</packaging>
 
     <modules>
-        <module>base</module>
         <module>tbank</module>
     </modules>
 
     <properties>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
         <revision>0.0.1-SNAPSHOT</revision>
-        <java.version>21</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <ta4j.version>0.29.0</ta4j.version>
+        <ta4j.version>0.22.1</ta4j.version>
         <spring-boot-dependencies.version>3.5.8</spring-boot-dependencies.version>
         <flatten-maven-plugin.version>1.10.0</flatten-maven-plugin.version>
     </properties>
 
     <dependencyManagement>
         <dependencies>
-            <dependency>
-                <groupId>ta.signal</groupId>
-                <artifactId>base</artifactId>
-                <version>${revision}</version>
-            </dependency>
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-dependencies</artifactId>
