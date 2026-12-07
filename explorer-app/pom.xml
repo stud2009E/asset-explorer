@@ -15,6 +15,12 @@
 
     <dependencies>
         <dependency>
+            <groupId>asset.data</groupId>
+            <artifactId>tbank</artifactId>
+            <version>${revision}</version>
+        </dependency>
+
+        <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <scope>provided</scope>
