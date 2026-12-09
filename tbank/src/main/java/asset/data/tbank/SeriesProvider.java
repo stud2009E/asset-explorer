@@ -3,7 +3,6 @@ package asset.data.tbank;
 import lombok.extern.slf4j.Slf4j;
 import org.ta4j.core.BarSeries;
 import org.ta4j.core.BaseBarSeriesBuilder;
-import ru.ttech.piapi.core.connector.ConnectorConfiguration;
 import ru.ttech.piapi.strategy.candle.backtest.BarData;
 import ru.ttech.piapi.strategy.candle.backtest.BarsLoader;
 import ru.ttech.piapi.strategy.candle.backtest.TimeHelper;
@@ -12,8 +11,11 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.Objects;
+import java.util.Properties;
 import java.util.concurrent.Executors;
 import java.util.stream.StreamSupport;
+
+import static ru.ttech.piapi.core.connector.ConnectorConfiguration.loadFromProperties;
 
 /**
  * Load bars.
@@ -23,10 +25,8 @@ public class SeriesProvider {
 
     private final BarsLoader loader;
 
-    public SeriesProvider(String piapiConfigPath, String candlesDownloadPath) {
-        loader = new BarsLoader(candlesDownloadPath,
-                ConnectorConfiguration.loadPropertiesFromResources(piapiConfigPath),
-                Executors.newCachedThreadPool());
+    public SeriesProvider(Properties properties, String candlesDownloadPath) {
+        loader = new BarsLoader(candlesDownloadPath, loadFromProperties(properties), Executors.newCachedThreadPool());
     }
 
     public BarSeries getSeries(String id, TimeFrame tf) {

@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import jakarta.persistence.Table;
 import ru.tinkoff.piapi.contract.v1.*;
 
-import java.security.Timestamp;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "bond_data")
@@ -43,21 +43,21 @@ public class Bond {
     private int couponQuantityPerYear;
 
     @Column(name = "maturity_date")
-    private Timestamp maturityDate;
+    private LocalDate maturityDate;
     @Column(name = "nominal")
     private MoneyValue nominal;
     @Column(name = "initial_nominal")
     private MoneyValue initialNominal;
 
     @Column(name = "state_reg_date")
-    private Timestamp stateRegDate;
+    private LocalDate stateRegDate;
     @Column(name = "placement_date")
-    private Timestamp placementDate;
+    private LocalDate placementDate;
     @Column(name = "placement_price")
-    private Timestamp placementPrice;
+    private LocalDate placementPrice;
 
     @Column(name = "aci_value")
-    private Timestamp aciValue;
+    private LocalDate aciValue;
 
     @Column(name = "sector")
     private String sector;
@@ -109,7 +109,7 @@ public class Bond {
     private String assetUid;
 
     @Column(name = "first_1min_candle_date")
-    private Timestamp first1minCandleDate;
+    private LocalDate first1minCandleDate;
 
     @Column(name = "risk_level")
     @Enumerated(EnumType.STRING)
@@ -120,5 +120,5 @@ public class Bond {
     private BondType bondType;
 
     @Column(name = "call_date")
-    private Timestamp callDate;
+    private LocalDate callDate;
 }

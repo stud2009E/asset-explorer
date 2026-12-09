@@ -3,7 +3,6 @@ package asset.data.tbank;
 import com.google.protobuf.Timestamp;
 import ru.tinkoff.piapi.contract.v1.*;
 import ru.tinkoff.piapi.contract.v1.InstrumentsServiceGrpc.InstrumentsServiceBlockingStub;
-import ru.ttech.piapi.core.connector.ConnectorConfiguration;
 import ru.ttech.piapi.core.connector.ServiceStubFactory;
 import ru.ttech.piapi.core.connector.SyncStubWrapper;
 
@@ -11,6 +10,9 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
+import java.util.Properties;
+
+import static ru.ttech.piapi.core.connector.ConnectorConfiguration.loadFromProperties;
 
 /**
  *
@@ -19,10 +21,8 @@ public class AssetProvider {
 
     private final SyncStubWrapper<InstrumentsServiceBlockingStub> stubWrapper;
 
-    public AssetProvider(String piapiConfigPath) {
-        ServiceStubFactory serviceStubFactory = ServiceStubFactory.create(
-                ConnectorConfiguration.loadPropertiesFromResources(piapiConfigPath));
-
+    public AssetProvider(Properties properties) {
+        ServiceStubFactory serviceStubFactory = ServiceStubFactory.create(loadFromProperties(properties));
         stubWrapper = serviceStubFactory.newSyncService(InstrumentsServiceGrpc::newBlockingStub);
     }
 

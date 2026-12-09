@@ -20,3 +20,7 @@ spring:
       hibernate:
         format_sql: true
         schema: ${app.datasource.schema}
+
+invest:
+  connector:
+    token: ${INVEST_TOKEN}
