@@ -4,4 +4,86 @@
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
                    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
 
+    <changeSet id="create_bond_asset" author="stud2009">
+        <comment>Create bond asset table</comment>
+        <sql>
+            create table if not exists bond_asset(
+            uid varchar(255) not null,
+            figi varchar(255) not null,
+            ticker varchar(255) not null,
+            class_code varchar(255),
+            isin varchar(255) not null,
+            currency varchar(255),
+
+            name varchar(255) not null,
+            exchange varchar(255),
+            country_of_risk varchar(255),
+            country_of_risk_name varchar(255),
+
+            coupon_quantity_per_year int,
+
+            maturity_date date,
+            state_reg_date date,
+            placement_date date,
+            call_date date,
+
+            sector text,
+
+            issue_kind varchar(255),
+            issue_size bigint,
+            issue_size_plan bigint,
+
+            buy_available_flag boolean,
+            sell_available_flag boolean,
+            floating_coupon_flag boolean,
+            perpetual_flag boolean,
+            amortization_flag boolean,
+            for_iis_flag boolean,
+            for_qual_investor_flag boolean,
+            weekend_flag boolean,
+            subordinated_flag boolean,
+            liquidity_flag boolean,
+
+            trading_status varchar(255),
+            real_exchange varchar(255),
+
+            position_uid varchar(255),
+            asset_uid varchar(255),
+
+            first_1min_candle_date date,
+
+            risk_level varchar(255),
+            bond_type varchar(255),
+
+            unique(figi, ticker, isin),
+            constraint pk_bond_asset_data primary key (uid)
+            );
+        </sql>
+    </changeSet>
+
+    <changeSet id="create_bond_rating_table" author="stud2009">
+        <comment>Create bond rating table</comment>
+
+        <sql>
+            create table if not exists bond_rating(
+            uid uuid not null,
+            bond_uid varchar(255) not null,
+
+            agency_name varchar(255),
+            rating_level varchar(255),
+            rating_date date,
+            forecast varchar(255),
+            under_watch boolean,
+
+            constraint pk_pk_bond_rating primary key (uid),
+            constraint fk_bond_asset_bond_rating_bond_uid
+            foreign key (bond_uid)
+            references bond_asset(uid)
+            on delete restrict
+            );
+
+            create index idx_bond_rating_bond_uid on bond_rating(bond_uid);
+        </sql>
+    </changeSet>
+
 </databaseChangeLog>

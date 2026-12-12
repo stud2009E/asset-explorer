@@ -1,20 +1,24 @@
 package asset.data.explorer.db;
 
 import jakarta.persistence.*;
-import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import ru.tinkoff.piapi.contract.v1.*;
+import ru.tinkoff.piapi.contract.v1.BondType;
+import ru.tinkoff.piapi.contract.v1.RealExchange;
+import ru.tinkoff.piapi.contract.v1.RiskLevel;
+import ru.tinkoff.piapi.contract.v1.SecurityTradingStatus;
 
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
-@Table(name = "bond_asset_data")
+@Table(name = "bond_asset")
 @NoArgsConstructor
 @Setter
 @Getter
-public class BondAssetData {
+public class BondAsset {
     @Id
     @Column(updatable = false, nullable = false)
     private String uid;
@@ -60,11 +64,11 @@ public class BondAssetData {
     private LocalDate stateRegDate;
     @Column(name = "placement_date")
     private LocalDate placementDate;
-    @Column(name = "placement_price")
-    private LocalDate placementPrice;
+//    @Column(name = "placement_price")
+//    private MoneyValue placementPrice;
 
-    @Column(name = "aci_value")
-    private LocalDate aciValue;
+//    @Column(name = "aci_value")
+//    private MoneyValue aciValue;
 
     @Column(name = "sector")
     private String sector;
@@ -128,4 +132,11 @@ public class BondAssetData {
 
     @Column(name = "call_date")
     private LocalDate callDate;
+
+    @OneToMany(
+            mappedBy = "bondAsset",
+            fetch = FetchType.LAZY,
+            orphanRemoval = true
+    )
+    private Set<BondRating> ratingList = new HashSet<>();
 }
