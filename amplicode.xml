@@ -2,7 +2,7 @@
 <project version="4">
   <component name="AmplicodePersistenceUnitSettings">
     <persistence-units>
-      <persistence-unit moduleName="explorer-app" name="Default">
+      <persistence-unit moduleName="explorer-app" name="Default" defaultSearchScope="Project">
         <packages>
           <package value="asset.data.explorer" />
         </packages>

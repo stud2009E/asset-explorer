@@ -2,13 +2,19 @@ package asset.data.explorer.db;
 
 import jakarta.persistence.*;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import ru.tinkoff.piapi.contract.v1.*;
 
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "bond_data")
-public class Bond {
+@Table(name = "bond_asset_data")
+@NoArgsConstructor
+@Setter
+@Getter
+public class BondAssetData {
     @Id
     @Column(updatable = false, nullable = false)
     private String uid;
@@ -44,10 +50,11 @@ public class Bond {
 
     @Column(name = "maturity_date")
     private LocalDate maturityDate;
-    @Column(name = "nominal")
-    private MoneyValue nominal;
-    @Column(name = "initial_nominal")
-    private MoneyValue initialNominal;
+
+//    @Column(name = "nominal")
+//    private MoneyValue nominal;
+//    @Column(name = "initial_nominal")
+//    private MoneyValue initialNominal;
 
     @Column(name = "state_reg_date")
     private LocalDate stateRegDate;
@@ -80,8 +87,8 @@ public class Bond {
     @Column(name = "amortization_flag")
     private Boolean amortizationFlag;
 
-    @Column(name = "min_price_increment")
-    private Quotation minPriceIncrement;
+//    @Column(name = "min_price_increment")
+//    private Quotation minPriceIncrement;
 
     @Column(name = "for_iis_flag")
     private Boolean forIisFlag;

@@ -17,10 +17,10 @@
         <maven.compiler.target>21</maven.compiler.target>
         <revision>0.0.1-SNAPSHOT</revision>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <ta4j.version>0.22.1</ta4j.version>
         <spring-boot-dependencies.version>3.5.8</spring-boot-dependencies.version>
         <flatten-maven-plugin.version>1.10.0</flatten-maven-plugin.version>
         <mapstruct.version>1.6.3</mapstruct.version>
+        <preliquibase-spring-boot-starter.version>1.6.1</preliquibase-spring-boot-starter.version>
     </properties>
 
     <dependencyManagement>
@@ -36,6 +36,11 @@
                 <groupId>org.mapstruct</groupId>
                 <artifactId>mapstruct</artifactId>
                 <version>${mapstruct.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>net.lbruun.springboot</groupId>
+                <artifactId>preliquibase-spring-boot-starter</artifactId>
+                <version>${preliquibase-spring-boot-starter.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
