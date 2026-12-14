@@ -26,6 +26,10 @@ spring:
     default-schema: ${spring.jpa.properties.hibernate.schema}
     enabled: true
 
+  config:
+    import:
+      - classpath:app-config.yaml
+
 
 preliquibase:
   sql-script-references: classpath:preliquibase/default.sql

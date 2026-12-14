@@ -1,4 +1,4 @@
-package asset.data.explorer.db;
+package asset.data.explorer.db.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;

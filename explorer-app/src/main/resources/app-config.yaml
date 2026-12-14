@@ -1,0 +1,7 @@
+app:
+  config:
+    scheduler:
+      event:
+        refresh-bond-asset: ${app.scheduler.event.refresh-bond-asset:4h}
+        refresh-future-asset: ${app.scheduler.event.refresh-future-asset:4h}
+        refresh-share-asset: ${app.scheduler.event.refresh-share-asset:4h}
