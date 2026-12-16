@@ -22,10 +22,10 @@
 
             coupon_quantity_per_year int,
 
-            maturity_date date,
-            state_reg_date date,
-            placement_date date,
-            call_date date,
+            maturity_date timestamptz,
+            state_reg_date timestamptz,
+            placement_date timestamptz,
+            call_date timestamptz,
 
             sector text,
 
@@ -50,7 +50,7 @@
             position_uid varchar(255),
             asset_uid varchar(255),
 
-            first_1min_candle_date date,
+            first_1min_candle_date timestamptz,
 
             risk_level varchar(255),
             bond_type varchar(255),
@@ -71,7 +71,7 @@
 
             agency_name varchar(255),
             rating_level varchar(255),
-            rating_date date,
+            rating_date timestamptz,
             forecast varchar(255),
             under_watch boolean,
 

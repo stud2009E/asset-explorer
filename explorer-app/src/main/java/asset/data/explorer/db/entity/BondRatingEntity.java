@@ -5,7 +5,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.LocalDate;
+import java.time.Instant;
 import java.util.UUID;
 
 @Entity
@@ -13,7 +13,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @Setter
 @Getter
-public class BondRating {
+public class BondRatingEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -26,7 +26,7 @@ public class BondRating {
     private String ratingLevel;
 
     @Column(name = "rating_date")
-    private LocalDate ratingDate;
+    private Instant ratingDate;
 
     @Column(name = "forecast")
     private String forecast;
@@ -40,5 +40,5 @@ public class BondRating {
             nullable = false, updatable = false,
             foreignKey = @ForeignKey(name = "fk_bond_asset_bond_rating_bond_uid")
     )
-    private BondAsset bondAsset;
+    private BondEntity bondEntity;
 }

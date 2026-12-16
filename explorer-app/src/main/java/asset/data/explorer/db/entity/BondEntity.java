@@ -9,7 +9,7 @@ import ru.tinkoff.piapi.contract.v1.RealExchange;
 import ru.tinkoff.piapi.contract.v1.RiskLevel;
 import ru.tinkoff.piapi.contract.v1.SecurityTradingStatus;
 
-import java.time.LocalDate;
+import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -18,7 +18,7 @@ import java.util.Set;
 @NoArgsConstructor
 @Setter
 @Getter
-public class BondAsset {
+public class BondEntity {
     @Id
     @Column(updatable = false, nullable = false)
     private String uid;
@@ -53,7 +53,7 @@ public class BondAsset {
     private int couponQuantityPerYear;
 
     @Column(name = "maturity_date")
-    private LocalDate maturityDate;
+    private Instant maturityDate;
 
 //    @Column(name = "nominal")
 //    private MoneyValue nominal;
@@ -61,9 +61,9 @@ public class BondAsset {
 //    private MoneyValue initialNominal;
 
     @Column(name = "state_reg_date")
-    private LocalDate stateRegDate;
+    private Instant stateRegDate;
     @Column(name = "placement_date")
-    private LocalDate placementDate;
+    private Instant placementDate;
 //    @Column(name = "placement_price")
 //    private MoneyValue placementPrice;
 
@@ -120,7 +120,7 @@ public class BondAsset {
     private String assetUid;
 
     @Column(name = "first_1min_candle_date")
-    private LocalDate first1minCandleDate;
+    private Instant first1minCandleDate;
 
     @Column(name = "risk_level")
     @Enumerated(EnumType.STRING)
@@ -131,12 +131,12 @@ public class BondAsset {
     private BondType bondType;
 
     @Column(name = "call_date")
-    private LocalDate callDate;
+    private Instant callDate;
 
     @OneToMany(
-            mappedBy = "bondAsset",
+            mappedBy = "bondEntity",
             fetch = FetchType.LAZY,
             orphanRemoval = true
     )
-    private Set<BondRating> ratingList = new HashSet<>();
+    private Set<BondRatingEntity> ratingList = new HashSet<>();
 }
