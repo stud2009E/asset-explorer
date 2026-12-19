@@ -4,6 +4,7 @@ import asset.data.explorer.db.entity.BondEntity;
 import com.google.protobuf.Timestamp;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;
+import org.mapstruct.MappingTarget;
 import org.mapstruct.ReportingPolicy;
 import ru.tinkoff.piapi.contract.v1.Bond;
 
@@ -14,6 +15,8 @@ import java.time.Instant;
 public interface BondMapper {
 
     BondEntity bondEntityFromBondDto(Bond dto);
+
+    void updateBond(BondEntity newEntity, @MappingTarget BondEntity oldEntity);
 
     default Instant map(Timestamp timestamp) {
         if (timestamp == null || timestamp.equals(Timestamp.getDefaultInstance())) {

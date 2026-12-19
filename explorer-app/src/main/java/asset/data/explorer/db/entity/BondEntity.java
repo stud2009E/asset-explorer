@@ -4,6 +4,11 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.ToString;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.EqualsExclude;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.HashCodeExclude;
 import ru.tinkoff.piapi.contract.v1.BondType;
 import ru.tinkoff.piapi.contract.v1.RealExchange;
 import ru.tinkoff.piapi.contract.v1.RiskLevel;
@@ -18,27 +23,32 @@ import java.util.Set;
 @NoArgsConstructor
 @Setter
 @Getter
+@ToString(onlyExplicitlyIncluded = true)
 public class BondEntity {
     @Id
     @Column(updatable = false, nullable = false)
+    @ToString.Include
     private String uid;
 
     @Column(name = "figi", unique = true, nullable = false)
     private String figi;
 
     @Column(name = "ticker", unique = true, nullable = false)
+    @ToString.Include
     private String ticker;
 
     @Column(name = "class_code")
     private String classCode;
 
     @Column(name = "isin", unique = true, nullable = false)
+    @ToString.Include
     private String isin;
 
     @Column(name = "currency")
     private String currency;
 
     @Column(name = "name")
+    @ToString.Include
     private String name;
 
     @Column(name = "exchange")
@@ -133,10 +143,26 @@ public class BondEntity {
     @Column(name = "call_date")
     private Instant callDate;
 
-    @OneToMany(
-            mappedBy = "bondEntity",
-            fetch = FetchType.LAZY,
-            orphanRemoval = true
-    )
+    @EqualsExclude
+    @HashCodeExclude
+    @OneToMany(mappedBy = "bondEntity", fetch = FetchType.LAZY, orphanRemoval = true)
     private Set<BondRatingEntity> ratingList = new HashSet<>();
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+
+        if (!(o instanceof BondEntity)) {
+            return false;
+        }
+
+        return EqualsBuilder.reflectionEquals(this, o);
+    }
+
+    @Override
+    public int hashCode() {
+        return HashCodeBuilder.reflectionHashCode(17, 37, this);
+    }
 }
