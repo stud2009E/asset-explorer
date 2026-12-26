@@ -1,22 +1,27 @@
 package asset.data.explorer;
 
 
-import asset.data.tbank.AssetProvider;
-import org.junit.jupiter.api.Assertions;
+import asset.data.explorer.db.repository.BondAssetRepo;
+import asset.data.explorer.service.events.RefreshBondAssetEvent;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import ru.tinkoff.piapi.contract.v1.Bond;
+import org.springframework.context.ApplicationEventPublisher;
 
-import java.util.List;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class BondAssetTest extends BaseTest {
 
     @Autowired
-    private AssetProvider provider;
+    private ApplicationEventPublisher eventPublisher;
+    @Autowired
+    private BondAssetRepo repo;
 
     @Test
     void testAsset() {
-        List<Bond> bonds = provider.bonds();
-        Assertions.assertEquals(1, bonds.size());
+        eventPublisher.publishEvent(new RefreshBondAssetEvent());
+        assertEquals(2, repo.count());
+
+        eventPublisher.publishEvent(new RefreshBondAssetEvent());
+        assertEquals(3, repo.count());
     }
 }

@@ -17,7 +17,8 @@ public class SchedulerManager {
     private final AssetService assetService;
     private final AssetProvider assetProvider;
 
-    @EventListener(ApplicationReadyEvent.class)
+    @EventListener(classes = ApplicationReadyEvent.class,
+            condition = "@environment.getProperty('app.config.scheduler.app-ready-start')")
     public void onAppReady() {
         eventPublisher.publishEvent(new RefreshBondAssetEvent());
     }

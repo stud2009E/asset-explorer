@@ -23,12 +23,15 @@ import java.util.Properties;
         properties = {
                 "app.datasource.schema=asset_explorer",
                 "INVEST_TOKEN=secret_token",
+
                 "spring.grpc.test.enabled=false",
                 "spring.ssl.bundle.jks.grpc-test.keystore.location=classpath:test-server.jks",
                 "spring.ssl.bundle.jks.grpc-test.keystore.password=changeit",
                 "spring.ssl.bundle.jks.grpc-test.key.password=changeit",
                 "spring.grpc.server.ssl.enabled=true",
-                "spring.grpc.server.ssl.bundle=grpc-test"
+                "spring.grpc.server.ssl.bundle=grpc-test",
+
+                "app.scheduler.app-ready-start=false"
         }
 )
 @Testcontainers
