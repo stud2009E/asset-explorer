@@ -1,4 +1,4 @@
-package ta.signal.tbank;
+package asset.data.tbank;
 
 import ru.tinkoff.piapi.contract.v1.CandleInterval;
 
