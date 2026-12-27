@@ -1,11 +1,9 @@
 package asset.data.explorer;
 
+import com.google.protobuf.Timestamp;
 import io.grpc.stub.StreamObserver;
 import org.springframework.grpc.server.service.GrpcService;
-import ru.tinkoff.piapi.contract.v1.Bond;
-import ru.tinkoff.piapi.contract.v1.BondsResponse;
-import ru.tinkoff.piapi.contract.v1.InstrumentsRequest;
-import ru.tinkoff.piapi.contract.v1.InstrumentsServiceGrpc;
+import ru.tinkoff.piapi.contract.v1.*;
 
 import java.util.List;
 
@@ -46,6 +44,22 @@ public class AssetGrpcService extends InstrumentsServiceGrpc.InstrumentsServiceI
                 .setIssueSize(10_000_000)
                 .setIssueSizePlan(10_000_000)
                 .setBuyAvailableFlag(true)
+                .addAllRatings(
+                        List.of(
+                                Rating.newBuilder()
+                                        .setAgencyName("Agency1")
+                                        .setRatingLevel("AA")
+                                        .setRatingDate(Timestamp.newBuilder()
+                                                .setSeconds(100_000L)
+                                                .build())
+                                        .build(),
+                                Rating.newBuilder()
+                                        .setAgencyName("Agency2")
+                                        .setRatingLevel("AA+")
+                                        .setRatingDate(Timestamp.newBuilder()
+                                                .setSeconds(100_000L)
+                                                .build())
+                                        .build()))
                 .build();
 
         Bond bond1 = Bond.newBuilder()
@@ -88,6 +102,22 @@ public class AssetGrpcService extends InstrumentsServiceGrpc.InstrumentsServiceI
                 .setIssueSize(10_000_000)
                 .setIssueSizePlan(10_000_000)
                 .setBuyAvailableFlag(true)
+                .addAllRatings(
+                        List.of(
+                                Rating.newBuilder()
+                                        .setAgencyName("Agency3")
+                                        .setRatingLevel("AA")
+                                        .setRatingDate(Timestamp.newBuilder()
+                                                .setSeconds(100_000L)
+                                                .build())
+                                        .build(),
+                                Rating.newBuilder()
+                                        .setAgencyName("Agency2")
+                                        .setRatingLevel("AAA")
+                                        .setRatingDate(Timestamp.newBuilder()
+                                                .setSeconds(100_001L)
+                                                .build())
+                                        .build()))
                 .build();
 
         Bond bond1 = Bond.newBuilder()

@@ -15,7 +15,7 @@ import java.util.Properties;
 import static ru.ttech.piapi.core.connector.ConnectorConfiguration.loadFromProperties;
 
 /**
- *
+ * Asset data provider.
  */
 public class AssetProvider {
 
@@ -65,7 +65,6 @@ public class AssetProvider {
         return stubWrapper.callSyncMethod(stub -> stub.bonds(InstrumentsRequest.getDefaultInstance()))
                 .getInstrumentsList()
                 .stream()
-                .filter(Bond::getBuyAvailableFlag)
                 .toList();
     }
 
