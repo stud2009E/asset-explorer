@@ -1,7 +1,7 @@
 package asset.data.explorer;
 
 
-import asset.data.explorer.db.repository.BondAssetRepo;
+import asset.data.explorer.db.repository.BondRepo;
 import asset.data.explorer.service.events.RefreshBondAssetEvent;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,7 +14,7 @@ public class BondAssetTest extends BaseTest {
     @Autowired
     private ApplicationEventPublisher eventPublisher;
     @Autowired
-    private BondAssetRepo repo;
+    private BondRepo repo;
 
     @Test
     void testAsset() {

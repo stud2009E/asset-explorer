@@ -145,20 +145,15 @@ public class BondEntity {
 
     @EqualsExclude
     @HashCodeExclude
-    @OneToMany(mappedBy = "bondEntity", fetch = FetchType.LAZY, orphanRemoval = true)
-    private Set<BondRatingEntity> ratingList = new HashSet<>();
+    @OneToMany(mappedBy = "bond", fetch = FetchType.LAZY, orphanRemoval = true, cascade = CascadeType.ALL)
+    private Set<RatingEntity> ratings = new HashSet<>();
 
-    @Override
-    public boolean equals(Object o) {
+    public boolean hasDiff(BondEntity o) {
         if (this == o) {
-            return true;
-        }
-
-        if (!(o instanceof BondEntity)) {
             return false;
         }
 
-        return EqualsBuilder.reflectionEquals(this, o);
+        return !EqualsBuilder.reflectionEquals(this, o);
     }
 
     @Override

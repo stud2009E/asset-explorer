@@ -13,7 +13,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @Setter
 @Getter
-public class BondRatingEntity {
+public class RatingEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -40,5 +40,5 @@ public class BondRatingEntity {
             nullable = false, updatable = false,
             foreignKey = @ForeignKey(name = "fk_bond_asset_bond_rating_bond_uid")
     )
-    private BondEntity bondEntity;
+    private BondEntity bond;
 }

@@ -86,4 +86,12 @@
         </sql>
     </changeSet>
 
+    <changeSet id="bond_rating_table_agency_constraint" author="stud2009">
+        <comment>Save only last rating from agency</comment>
+
+        <sql>
+            alter table bond_rating add constraint bond_agency_unique unique(bond_uid, agency_name);
+        </sql>
+    </changeSet>
+
 </databaseChangeLog>

@@ -1,12 +1,11 @@
 package asset.data.explorer.mapper;
 
 import asset.data.explorer.db.entity.BondEntity;
+import asset.data.explorer.db.entity.RatingEntity;
 import com.google.protobuf.Timestamp;
-import org.mapstruct.Mapper;
-import org.mapstruct.MappingConstants;
-import org.mapstruct.MappingTarget;
-import org.mapstruct.ReportingPolicy;
+import org.mapstruct.*;
 import ru.tinkoff.piapi.contract.v1.Bond;
+import ru.tinkoff.piapi.contract.v1.Rating;
 
 import java.time.Instant;
 
@@ -14,8 +13,16 @@ import java.time.Instant;
         unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface BondMapper {
 
+    @Mapping(target = "bond", ignore = true)
+    @Mapping(target = "uid", ignore = true)
+    void updateRating(RatingEntity newEntity, @MappingTarget RatingEntity oldEntity);
+
+    RatingEntity bondRatingEntityFromDto(Rating dto);
+
+    @Mapping(target = "ratings", ignore = true)
     BondEntity bondEntityFromBondDto(Bond dto);
 
+    @Mapping(target = "ratings", ignore = true)
     void updateBond(BondEntity newEntity, @MappingTarget BondEntity oldEntity);
 
     default Instant map(Timestamp timestamp) {
