@@ -103,7 +103,7 @@ public class AssetService {
                     entity.setBond(bondEntity);
                     bondEntity.getRatings().add(entity);
 
-                    log.info("Agency {}: add rating {} fro bond {}", entity.getAgencyName(), entity.getRatingLevel(),
+                    log.info("Agency {}: add rating {} for bond {}", entity.getAgencyName(), entity.getRatingLevel(),
                             bondEntity.getName());
                 });
 
